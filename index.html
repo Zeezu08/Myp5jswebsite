@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Website</title>
+    <style>
+        /* ==========================
+           GLOBAL STYLES
+        ========================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================
+           NAVIGATION
+        ========================== */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 0;
+            background-color: #333;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: #fff;
+            font-size: 1.1rem;
+            padding-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            border-bottom: 2px solid #ff6eb4;
+        }
+
+        /* ==========================
+           HERO SECTION
+        ========================== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1da1f2; /* NEW: blue background */
+            padding-top: 80px;
+            position: relative; /* NEW: for absolute positioning */
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 700;
+            color: #fff; /* NEW: better contrast on blue */
+            z-index: 2;
+        }
+
+        /* NEW: bottom-right image */
+        .hero img.hero-image {
+            position: absolute;
+            bottom: -99px;
+            right: 0;
+            width: 300px;
+            max-width: 40vw;
+            height: auto;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==========================
+           ABOUT SECTION
+        ========================== */
+        .about {
+            padding: 6rem 2rem;
+            background-color: #fff;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* ==========================
+           PROJECTS SECTION
+        ========================== */
+        .projects {
+            padding: 6rem 2rem 2rem;
+        }
+
+        .projects h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .project-grid iframe {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: 2px solid #ff6eb4;
+            border-radius: 1.5rem;
+            background: #fff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-grid iframe:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ==========================
+           RESPONSIVE STYLES
+        ========================== */
+        @media (max-width: 768px) {
+            nav {
+                gap: 1.2rem;
+            }
+
+            .about h2,
+            .projects h1 {
+                font-size: 2rem;
+            }
+
+            .about p {
+                font-size: 1rem;
+            }
+
+            .project-grid {
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+
+            .hero img.hero-image {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <h1>Hello there!</h1>
+
+        <!-- NEW: image added -->
+        <img src="min2.png" alt="Character illustration" class="hero-image">
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>
+            I'm Zainab Vajihi :) An Interior Designer with a proven track record in research, concept development, detailing, and project execution, 
+            now integrating skills in creative coding, interactive prototyping, and digital fabrication. Passionate about exploring the 
+            intersection of design, technology, and human experience to craft spaces and products that are visually compelling and 
+            meaningfully interactive.
+        </p>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects">
+        <h1>My p5.js Projects</h1>
+        <div class="project-grid">
+            <iframe src="https://editor.p5js.org/Zainy/full/TPfKwWZSd" title="Project 1"></iframe>
+            <iframe src="https://editor.p5js.org/Zainy/full/MNrnv10Ar" title="Project 2"></iframe>
+            <iframe src="https://editor.p5js.org/Zainy/full/Wybv-BgBQ" title="Project 3"></iframe>
+            <iframe src="https://editor.p5js.org/Zainy/full/V4a2zPUTq" title="Project 4"></iframe>
+            <iframe src="https://editor.p5js.org/Zainy/full/jviymt1Wq" title="Project 5"></iframe>
+            <iframe src="https://editor.p5js.org/Zainy/full/WJxdAapiz" title="Project 6"></iframe>
+            <iframe src="https://editor.p5js.org/Zainy/full/SNmwlUwlA" title="Project 7"></iframe>
+        </div>
+    </section>
+
+</body>
+</html>
